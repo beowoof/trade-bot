@@ -1,0 +1,5 @@
+# Requirements for testing Ollama integration
+
+langchain==0.3.7
+langchain-community==0.3.7
+pydantic==2.10.3

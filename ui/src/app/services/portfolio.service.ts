@@ -1,22 +1,27 @@
 import { Injectable, signal } from '@angular/core';
 import { webSocket, WebSocketSubject } from 'rxjs/webSocket';
 import { Observable, Subject, timer, EMPTY } from 'rxjs';
-import { retryWhen, tap, delayWhen, catchError } from 'rxjs/operators';
+import { retryWhen, tap, delayWhen, catchError, map, filter } from 'rxjs/operators';
 import { PortfolioUpdate, HistoricalDataPoint, GroupedRiskData, GroupingCategory } from '../models/portfolio.model';
+import { MarketAdvice } from '../models/advisor.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PortfolioService {
-  private readonly WS_URL = 'ws://localhost:8000';
+  // Use current host for WebSocket (works both in dev and Docker)
+  private readonly WS_URL = typeof window !== 'undefined'
+    ? `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}`
+    : 'ws://localhost:8000';
   private readonly MAX_HISTORY_LENGTH = 150; // 5 minutes at 2-second intervals
 
-  private websocket$: WebSocketSubject<PortfolioUpdate> | null = null;
+  private websocket$: WebSocketSubject<any> | null = null;
   private reconnectAttempts = 0;
   private readonly MAX_RECONNECT_ATTEMPTS = 10;
 
   // Signals for reactive state
   currentPortfolio = signal<PortfolioUpdate | null>(null);
+  currentAdvice = signal<MarketAdvice | null>(null);
   connectionStatus = signal<'connected' | 'disconnected' | 'connecting'>('disconnected');
 
   // Historical data for charts
@@ -37,7 +42,7 @@ export class PortfolioService {
     const wsUrl = `${this.WS_URL}/ws/portfolio/${portfolioId}`;
     this.connectionStatus.set('connecting');
 
-    this.websocket$ = webSocket<PortfolioUpdate>({
+    this.websocket$ = webSocket<any>({
       url: wsUrl,
       openObserver: {
         next: () => {
@@ -55,7 +60,15 @@ export class PortfolioService {
     });
 
     return this.websocket$.pipe(
-      tap((update) => this.handleUpdate(update)),
+      tap((message) => this.handleMessage(message)),
+      map((message) => {
+        // Filter and return only portfolio updates for backward compatibility
+        if (this.isPortfolioUpdate(message)) {
+          return message as PortfolioUpdate;
+        }
+        return null!;
+      }),
+      filter((update) => update !== null),
       retryWhen(errors =>
         errors.pipe(
           delayWhen(() => {
@@ -96,9 +109,34 @@ export class PortfolioService {
   }
 
   /**
+   * Handle incoming WebSocket message (either portfolio update or advice)
+   */
+  private handleMessage(message: any): void {
+    if (this.isPortfolioUpdate(message)) {
+      this.handlePortfolioUpdate(message as PortfolioUpdate);
+    } else if (this.isAdviceMessage(message)) {
+      this.handleAdviceUpdate(message as MarketAdvice);
+    }
+  }
+
+  /**
+   * Check if message is a portfolio update
+   */
+  private isPortfolioUpdate(message: any): boolean {
+    return message && 'groups' in message && 'total_pnl' in message;
+  }
+
+  /**
+   * Check if message is an advice message
+   */
+  private isAdviceMessage(message: any): boolean {
+    return message && 'headline' in message && 'sentiment' in message && 'recommended_action' in message;
+  }
+
+  /**
    * Handle incoming portfolio update
    */
-  private handleUpdate(update: PortfolioUpdate): void {
+  private handlePortfolioUpdate(update: PortfolioUpdate): void {
     // Update current portfolio signal
     this.currentPortfolio.set(update);
 
@@ -119,6 +157,14 @@ export class PortfolioService {
 
     // Emit updated history
     this.historySubject.next([...this.runningHistory]);
+  }
+
+  /**
+   * Handle incoming advice update
+   */
+  private handleAdviceUpdate(advice: MarketAdvice): void {
+    console.log('Received AI advice:', advice.headline);
+    this.currentAdvice.set(advice);
   }
 
   /**

@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # Redis pub/sub service
   redis:
@@ -60,6 +58,31 @@ services:
       timeout: 10s
       retries: 3
       start_period: 40s
+    networks:
+      - trade-bot-network
+    restart: unless-stopped
+
+  # AI Advisor service - analyzes market data and publishes recommendations
+  advisor:
+    build:
+      context: ./agent
+      dockerfile: Dockerfile
+    container_name: trade-bot-advisor
+    # Connect to Ollama running on host machine via host.docker.internal
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - PORTFOLIO_ID=DESK-001
+      - ANALYSIS_INTERVAL=10
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    depends_on:
+      redis:
+        condition: service_healthy
+      ticker:
+        condition: service_started
     networks:
       - trade-bot-network
     restart: unless-stopped

@@ -8,10 +8,11 @@ This project implements a **Backend-for-Frontend (BFF)** pattern using Redis pub
 
 - **Ticker Service** (Publisher): Runs simulations continuously in the background for fixed desk IDs (DESK-001, DESK-002, DESK-003) and publishes updates to Redis channels
 - **Redis**: Central message broker for pub/sub communication
-- **Consumer Service** (WebSocket Server): Subscribes to Redis channels and forwards data to connected UI clients
-- **Angular UI**: Real-time dashboard that connects via WebSocket
+- **AI Advisor** (Shadow Advisor): Analyzes market data and publishes trading recommendations
+- **Consumer Service** (WebSocket Server): Subscribes to Redis channels (portfolio + advice) and forwards data to connected UI clients
+- **Angular UI**: Real-time dashboard with AI advisor panel that connects via WebSocket
 
-**Key Benefit**: Simulations continue running even when UI clients disconnect. See [ARCHITECTURE.md](ARCHITECTURE.md) for details.
+**Key Benefit**: Simulations and AI analysis continue running even when UI clients disconnect. See [ARCHITECTURE.md](ARCHITECTURE.md) for details.
 
 ## Project Structure
 
@@ -26,12 +27,19 @@ trade-bot/
 │   │   └── redis_service.py # Redis client wrapper
 │   ├── tests/              # Unit tests
 │   └── README.md           # Detailed simulator documentation
+├── agent/                  # AI Advisor service
+│   ├── src/
+│   │   ├── main.py         # Advisor service entry point
+│   │   ├── models.py       # Pydantic models for advice
+│   │   ├── advisor_engine.py # LangChain + Ollama integration
+│   │   └── redis_listener.py # Background Redis listener
+│   └── README.md           # Advisor documentation
 ├── ui/                     # Angular dashboard
 │   ├── src/                # Angular source code
 │   └── README.md           # UI documentation
 ├── test_websocket.py       # WebSocket test client
 ├── test_redis_pipeline.py  # Redis pipeline validation
-├── docker-compose.yml      # Docker orchestration (4 services)
+├── docker-compose.yml      # Docker orchestration (5 services)
 ├── ARCHITECTURE.md         # Architecture documentation
 └── README.md               # This file
 ```
@@ -40,19 +48,29 @@ trade-bot/
 
 ### Option 1: Docker (Recommended)
 
+**Prerequisites:**
+- Docker and Docker Compose installed
+- **Ollama installed and running on host machine** (for AI advisor)
+  ```bash
+  brew install ollama
+  ollama serve
+  ollama pull llama3.1:8b-instruct-q4_K_M
+  ```
+
 Run the entire stack with Docker Compose:
 
 ```bash
 docker-compose up --build
 ```
 
-This will start 4 services:
+This will start 5 services:
 1. **Redis** - Message broker on port 6379
 2. **Ticker** - Background simulation publisher
 3. **Consumer** - WebSocket server on `http://localhost:8000`
-4. **UI** - Angular dashboard on `http://localhost:4200`
+4. **Advisor** - AI analysis service (connects to Ollama on host)
+5. **UI** - Angular dashboard on `http://localhost:4200`
 
-Open your browser to `http://localhost:4200` to view the dashboard.
+Open your browser to `http://localhost:4200` to view the dashboard with AI advisor panel.
 
 Monitor ticker logs:
 ```bash

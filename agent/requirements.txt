@@ -1,0 +1,19 @@
+# AI Rates Advisor Dependencies
+
+# Redis client
+redis==5.0.1
+
+# LangChain for LLM orchestration
+langchain==0.3.7
+langchain-community==0.3.7
+
+# Pydantic for data validation
+pydantic==2.10.3
+
+# Environment configuration
+python-dotenv==1.0.1
+
+# Development dependencies (optional)
+pytest==8.3.4
+pytest-asyncio==0.24.0
+pytest-cov==6.0.0

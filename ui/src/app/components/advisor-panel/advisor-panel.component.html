@@ -1,0 +1,78 @@
+<div class="advisor-panel" [@slidePanel]="isOpen() ? 'open' : 'closed'">
+  <!-- Toggle Button -->
+  <button
+    mat-icon-button
+    class="toggle-button"
+    (click)="togglePanel()"
+    [attr.aria-label]="isOpen() ? 'Close advisor panel' : 'Open advisor panel'"
+  >
+    <mat-icon>{{ isOpen() ? 'chevron_right' : 'chevron_left' }}</mat-icon>
+  </button>
+
+  <!-- Panel Content -->
+  <div class="panel-content" *ngIf="isOpen()">
+    <!-- Header -->
+    <div class="panel-header">
+      <mat-icon class="advisor-icon">psychology</mat-icon>
+      <h2>AI Advisor</h2>
+    </div>
+
+    <!-- Advice Card -->
+    <div class="advice-container" *ngIf="hasAdvice()" @fadeContent>
+      <mat-card class="advice-card" [class]="sentimentClass()">
+        <!-- Sentiment Header -->
+        <div class="sentiment-header">
+          <mat-icon class="sentiment-icon">{{ sentimentIcon() }}</mat-icon>
+          <span class="sentiment-label">{{ currentAdvice()!.sentiment }}</span>
+        </div>
+
+        <!-- Headline -->
+        <h3 class="headline">{{ currentAdvice()!.headline }}</h3>
+
+        <!-- Metadata -->
+        <div class="metadata">
+          <span class="timestamp">{{ formattedTimestamp() }}</span>
+          <span class="analysis-period">{{ currentAdvice()!.analysis_period }} analysis</span>
+        </div>
+
+        <!-- Key Observations -->
+        <div class="observations">
+          <h4>Key Observations</h4>
+          <ul>
+            <li *ngFor="let obs of currentAdvice()!.key_observations">{{ obs }}</li>
+          </ul>
+        </div>
+
+        <!-- Recommended Action -->
+        <div class="action-section">
+          <div class="action-header">
+            <mat-icon>{{ actionIcon() }}</mat-icon>
+            <span class="action-label">{{ actionLabel() }}</span>
+          </div>
+          <p class="action-detail">{{ currentAdvice()!.action_detail }}</p>
+        </div>
+
+        <!-- Confidence Bar -->
+        <div class="confidence-section">
+          <div class="confidence-label">
+            <span>Confidence</span>
+            <span class="confidence-value">{{ confidencePercent() }}%</span>
+          </div>
+          <div class="confidence-bar">
+            <div
+              class="confidence-fill"
+              [style.width.%]="confidencePercent()"
+            ></div>
+          </div>
+        </div>
+      </mat-card>
+    </div>
+
+    <!-- No Advice State -->
+    <div class="no-advice" *ngIf="!hasAdvice()">
+      <mat-icon class="waiting-icon">hourglass_empty</mat-icon>
+      <p>Waiting for AI analysis...</p>
+      <p class="hint">The advisor analyzes market conditions every 10-15 seconds</p>
+    </div>
+  </div>
+</div>

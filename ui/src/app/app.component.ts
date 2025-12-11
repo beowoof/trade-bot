@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { TopStripComponent } from './components/top-strip/top-strip.component';
 import { RiskGridComponent } from './components/risk-grid/risk-grid.component';
 import { RiskChartsComponent } from './components/risk-charts/risk-charts.component';
+import { AdvisorPanelComponent } from './components/advisor-panel/advisor-panel.component';
 
 @Component({
   selector: 'app-root',
@@ -12,7 +13,8 @@ import { RiskChartsComponent } from './components/risk-charts/risk-charts.compon
     CommonModule,
     TopStripComponent,
     RiskGridComponent,
-    RiskChartsComponent
+    RiskChartsComponent,
+    AdvisorPanelComponent
   ],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']

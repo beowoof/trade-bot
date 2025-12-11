@@ -3,10 +3,19 @@
   background: #1a1a1a;
   display: flex;
   flex-direction: column;
+  position: relative; // For advisor panel positioning
 
   .content-area {
     flex: 1;
     display: flex;
     flex-direction: column;
+    // Add padding-right to prevent content from being hidden under advisor panel
+    padding-right: 0;
+    transition: padding-right 0.3s ease-in-out;
+  }
+
+  // Adjust content area when advisor panel is open
+  &:has(app-advisor-panel) .content-area {
+    // Content remains full-width, panel overlays on top
   }
 }
