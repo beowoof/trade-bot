@@ -1,0 +1,17 @@
+<div class="charts-container">
+  <div class="chart-wrapper">
+    <h3 class="chart-title">P&L Velocity (5 min rolling)</h3>
+    <div echarts
+         [options]="pnlChartOption"
+         class="chart"
+         [theme]="'dark'"></div>
+  </div>
+
+  <div class="chart-wrapper">
+    <h3 class="chart-title">Net Risk Profile (DV01)</h3>
+    <div echarts
+         [options]="dv01ChartOption"
+         class="chart"
+         [theme]="'dark'"></div>
+  </div>
+</div>

@@ -1,0 +1,121 @@
+@use '@angular/material' as mat;
+@use 'variables';
+@use 'financial';
+
+// Include Material theme
+@include mat.core();
+
+// Define custom dark theme
+$custom-dark-theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: mat.$blue-palette,
+  ),
+  typography: (
+    plain-family: 'Roboto, sans-serif',
+    brand-family: 'Roboto Mono, monospace',
+  )
+));
+
+// Apply the theme - wrap in html selector for M3 theme
+html {
+  @include mat.all-component-themes($custom-dark-theme);
+}
+
+// Global Styles
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: variables.$font-sans;
+  background: variables.$color-bg-primary;
+  color: variables.$color-text-primary;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Scrollbar Styling (for dark theme)
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: variables.$color-bg-primary;
+}
+
+::-webkit-scrollbar-thumb {
+  background: variables.$color-bg-tertiary;
+  border-radius: 5px;
+
+  &:hover {
+    background: variables.$color-border-medium;
+  }
+}
+
+// Override Material styles for dark theme
+.mat-mdc-form-field {
+  &.mat-focused {
+    .mat-mdc-select-arrow {
+      color: variables.$color-accent-blue;
+    }
+  }
+}
+
+.mat-mdc-option {
+  font-family: variables.$font-mono;
+}
+
+.mat-mdc-table {
+  background: transparent;
+}
+
+// Utility Classes
+.monospace {
+  font-family: variables.$font-mono;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-muted {
+  color: variables.$color-text-muted;
+}
+
+.text-dimmed {
+  color: variables.$color-text-dimmed;
+}
+
+// Loading Spinner
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  color: variables.$color-text-muted;
+}
+
+// No Data State
+.no-data {
+  text-align: center;
+  padding: 60px 20px;
+  color: variables.$color-text-dimmed;
+
+  p {
+    margin: 8px 0;
+  }
+}

@@ -1,0 +1,71 @@
+<div class="top-strip">
+  <div class="strip-left">
+    <!-- Portfolio Selector -->
+    <mat-form-field appearance="outline" class="portfolio-selector">
+      <mat-label>Portfolio</mat-label>
+      <mat-select
+        [ngModel]="selectedPortfolio()"
+        (ngModelChange)="onPortfolioChange($event)">
+        @for (portfolio of portfolios; track portfolio) {
+          <mat-option [value]="portfolio">{{ portfolio }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Connection Status Indicator -->
+    <div class="connection-status" [class]="'status-' + connectionStatus()">
+      @switch (connectionStatus()) {
+        @case ('connected') {
+          <span class="status-dot"></span>
+          <span>Connected</span>
+        }
+        @case ('connecting') {
+          <span class="status-dot"></span>
+          <span>Connecting...</span>
+        }
+        @case ('disconnected') {
+          <span class="status-dot"></span>
+          <span>Disconnected</span>
+        }
+      }
+    </div>
+  </div>
+
+  <div class="strip-right">
+    <!-- Market Move Card -->
+    <mat-card class="metric-card market-card">
+      <mat-card-header>
+        <mat-card-title>Market Move</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="metric-value" [ngClass]="marketBpsChange() | pnlColor">
+          {{ marketBpsChange() | accounting:2 }} bps
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Total PnL Card -->
+    <mat-card class="metric-card pnl-card">
+      <mat-card-header>
+        <mat-card-title>Net P&L</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="metric-value" [ngClass]="totalPnl() | pnlColor">
+          ${{ totalPnl() | accounting:0 }}
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Total DV01 Card -->
+    <mat-card class="metric-card dv01-card">
+      <mat-card-header>
+        <mat-card-title>Net DV01</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="metric-value neutral">
+          ${{ totalDv01() | accounting:0 }}
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

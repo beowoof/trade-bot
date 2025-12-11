@@ -1,0 +1,113 @@
+@use 'variables';
+
+// Financial Density Utilities
+
+// PnL Color Classes
+.pnl-positive {
+  color: variables.$color-pnl-positive !important;
+}
+
+.pnl-negative {
+  color: variables.$color-pnl-negative !important;
+}
+
+.pnl-zero,
+.neutral {
+  color: variables.$color-pnl-zero !important;
+  opacity: 0.7;
+}
+
+// Monospace Numbers
+.numeric {
+  font-family: variables.$font-mono;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+// Dense Table Rows
+.dense-table {
+  ::ng-deep .mat-mdc-row {
+    min-height: variables.$table-row-height;
+  }
+
+  ::ng-deep .mat-mdc-cell {
+    padding: variables.$table-row-padding-v variables.$table-row-padding-h;
+    font-size: 13px;
+  }
+
+  ::ng-deep .mat-mdc-header-cell {
+    padding: variables.$table-row-padding-v variables.$table-row-padding-h;
+    font-size: 11px;
+  }
+}
+
+// Accounting Format Helpers
+.accounting-positive::before {
+  content: '';
+}
+
+.accounting-negative::before {
+  content: '(';
+}
+
+.accounting-negative::after {
+  content: ')';
+}
+
+// Financial Dashboard Specific
+.metric-card {
+  .metric-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: variables.$color-text-muted;
+    margin-bottom: 4px;
+  }
+
+  .metric-value {
+    font-family: variables.$font-mono;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+}
+
+// Status Indicators
+.status-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+
+  &.status-connected {
+    background: variables.$color-accent-green;
+    box-shadow: 0 0 8px variables.$color-accent-green;
+  }
+
+  &.status-warning {
+    background: variables.$color-accent-orange;
+  }
+
+  &.status-error {
+    background: variables.$color-accent-red;
+  }
+}
+
+// Flash Animation for Value Changes
+@keyframes flash-green {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: rgba(variables.$color-pnl-positive, 0.2); }
+}
+
+@keyframes flash-red {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: rgba(variables.$color-pnl-negative, 0.2); }
+}
+
+.value-flash-up {
+  animation: flash-green 0.4s ease-in-out;
+}
+
+.value-flash-down {
+  animation: flash-red 0.4s ease-in-out;
+}

@@ -1,0 +1,44 @@
+// Financial Dashboard Theme Variables
+
+// Colors
+$color-bg-primary: #1a1a1a;
+$color-bg-secondary: #2a2a2a;
+$color-bg-tertiary: #3a3a3a;
+
+$color-text-primary: #ffffff;
+$color-text-secondary: #dddddd;
+$color-text-muted: #999999;
+$color-text-dimmed: #666666;
+
+// PnL Colors
+$color-pnl-positive: #2e7d32;
+$color-pnl-negative: #c62828;
+$color-pnl-zero: #666666;
+
+// Accent Colors
+$color-accent-blue: #2196f3;
+$color-accent-green: #4caf50;
+$color-accent-orange: #ff9800;
+$color-accent-red: #f44336;
+
+// Borders
+$color-border-light: #333333;
+$color-border-medium: #444444;
+$color-border-strong: #4a4a4a;
+
+// Typography
+$font-mono: 'Roboto Mono', 'Consolas', 'Monaco', monospace;
+$font-sans: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+
+// Spacing
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+
+// Financial Density
+$table-row-height: 36px;
+$table-row-padding-v: 10px;
+$table-row-padding-h: 16px;
+$table-header-height: 40px;

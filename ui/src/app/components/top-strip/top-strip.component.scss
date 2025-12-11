@@ -1,0 +1,132 @@
+.top-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: #1e1e1e;
+  border-bottom: 1px solid #333;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  .strip-left {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    .portfolio-selector {
+      min-width: 180px;
+
+      ::ng-deep .mat-mdc-form-field {
+        margin-bottom: 0;
+      }
+
+      ::ng-deep .mat-mdc-text-field-wrapper {
+        background: #2a2a2a;
+      }
+
+      ::ng-deep .mat-mdc-select-value {
+        color: #fff;
+        font-family: 'Roboto Mono', monospace;
+        font-weight: 500;
+      }
+    }
+
+    .connection-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-family: 'Roboto Mono', monospace;
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+
+      &.status-connected {
+        color: #4caf50;
+
+        .status-dot {
+          background: #4caf50;
+          box-shadow: 0 0 8px #4caf50;
+        }
+      }
+
+      &.status-connecting {
+        color: #ff9800;
+
+        .status-dot {
+          background: #ff9800;
+          animation: pulse 1.5s ease-in-out infinite;
+        }
+      }
+
+      &.status-disconnected {
+        color: #f44336;
+
+        .status-dot {
+          background: #f44336;
+        }
+      }
+    }
+  }
+
+  .strip-right {
+    display: flex;
+    gap: 16px;
+
+    .metric-card {
+      background: #2a2a2a;
+      border: 1px solid #3a3a3a;
+      min-width: 180px;
+
+      ::ng-deep .mat-mdc-card-header {
+        padding: 8px 12px 0;
+      }
+
+      ::ng-deep .mat-mdc-card-title {
+        font-size: 11px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #999;
+        margin-bottom: 4px;
+      }
+
+      ::ng-deep .mat-mdc-card-content {
+        padding: 4px 12px 12px;
+      }
+
+      .metric-value {
+        font-family: 'Roboto Mono', monospace;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+
+        &.pnl-positive {
+          color: #2e7d32;
+        }
+
+        &.pnl-negative {
+          color: #c62828;
+        }
+
+        &.pnl-zero,
+        &.neutral {
+          color: #bbb;
+        }
+      }
+    }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}

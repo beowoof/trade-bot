@@ -1,0 +1,39 @@
+.charts-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 24px;
+  background: #1a1a1a;
+
+  .chart-wrapper {
+    background: #2a2a2a;
+    border: 1px solid #3a3a3a;
+    border-radius: 4px;
+    padding: 16px;
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #aaa;
+      margin: 0 0 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: 'Roboto Mono', monospace;
+    }
+
+    .chart {
+      height: 300px;
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 1200px) {
+  .charts-container {
+    grid-template-columns: 1fr;
+
+    .chart-wrapper .chart {
+      height: 250px;
+    }
+  }
+}

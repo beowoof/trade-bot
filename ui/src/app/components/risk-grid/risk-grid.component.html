@@ -1,0 +1,52 @@
+<div class="risk-grid-container">
+  <h2 class="grid-title">Risk Positions</h2>
+
+  <div class="table-wrapper">
+    <table class="risk-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th class="text-right">NPV ($)</th>
+          <th class="text-right">DV01 ($)</th>
+          <th class="text-right">CR01 ($)</th>
+          <th class="text-right">Day P&L ($)</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of tableData(); track trackByRow($index, row)) {
+          <tr [class.group-row]="!isSubtotal(row)"
+              [class.subtotal-row]="isSubtotal(row)">
+            <td [class.subtotal-cell]="isSubtotal(row)">
+              {{ getGroupId(row) }}
+            </td>
+            <td class="text-right"
+                [class.subtotal-cell]="isSubtotal(row)"
+                [ngClass]="getMetricValue(row, 'npv') | pnlColor">
+              ${{ getMetricValue(row, 'npv') | accounting:0 }}
+            </td>
+            <td class="text-right" [class.subtotal-cell]="isSubtotal(row)">
+              ${{ getMetricValue(row, 'dv01') | accounting:0 }}
+            </td>
+            <td class="text-right" [class.subtotal-cell]="isSubtotal(row)">
+              ${{ getMetricValue(row, 'cr01') | accounting:0 }}
+            </td>
+            <td class="text-right"
+                [class.subtotal-cell]="isSubtotal(row)"
+                [ngClass]="getMetricValue(row, 'day_pnl') | pnlColor">
+              ${{ getMetricValue(row, 'day_pnl') | accounting:0 }}
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="no-data-cell">
+              <div class="no-data">
+                <p>No portfolio data available</p>
+                <p class="no-data-hint">Select a portfolio to view risk positions</p>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
